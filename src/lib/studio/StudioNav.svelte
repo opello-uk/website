@@ -825,7 +825,12 @@
 
 	@media (max-width: 960px) {
 		.nav {
-			grid-template-columns: 1fr auto;
+			/* minmax(0,1fr): the tabs row (grid-column 1/-1) must be allowed to
+			   shrink below its max-content so overflow-x:auto actually scrolls
+			   instead of stretching the track past the viewport. A bare 1fr track
+			   has an implicit min-content floor, which pushed Fees/Safety/Login
+			   off the right edge on phones once blend 1 added the extra tabs. */
+			grid-template-columns: minmax(0, 1fr) auto;
 		}
 		.tabs {
 			grid-column: 1 / -1;
@@ -833,6 +838,7 @@
 			justify-content: flex-start;
 			overflow-x: auto;
 			scrollbar-width: none;
+			min-width: 0;
 		}
 		/* The scrolling tab row is keyboard-focusable on phones; give it a ring so the stop is visible. */
 		.tabs:focus-visible {
