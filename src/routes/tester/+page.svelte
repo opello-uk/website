@@ -1,5 +1,9 @@
 <script lang="ts">
 	import Wordmark from '#lib/components/Wordmark.svelte';
+	// Illustrative screenshots of the UDID flow (generated, iOS 17 style).
+	import udidStep1 from '#lib/assets/tester/udid-step1.jpg';
+	import udidStep2 from '#lib/assets/tester/udid-step2.jpg';
+	import udidStep3 from '#lib/assets/tester/udid-step3.jpg';
 
 	// Submissions land on the Opello tester service (Postgres-backed).
 	const ENDPOINT = 'https://webbie-at-blubridge-cvqap.skydive.app/opello/api/tester';
@@ -259,18 +263,28 @@
 					<ol class="steps">
 						<li>
 							Open a <strong>new browser window or tab</strong> in Safari on this phone, so you can
-							switch back to this form afterwards.
+							switch back to this form afterwards. <em>Safari is required - other browsers cannot
+							install the profile.</em>
 						</li>
 						<li>
 							Click on this site below, and then tap <strong>Get My UDID</strong>:
 							<a class="udid-link" href="https://udid.io" target="_blank" rel="noopener noreferrer">udid.io</a>
 						</li>
 						<li>
-							Allow the configuration profile to download, then install it via
-							<strong>Settings &gt; Profile Downloaded</strong> (or
-							<strong>General &gt; VPN &amp; Device Management</strong>).
+							Safari asks to allow a <strong>configuration profile</strong> to download. Tap
+							<strong>Allow</strong>.
+							<img class="shot" src={udidStep1} alt="iOS dialog: this website is trying to download a configuration profile, with Ignore and Allow buttons" loading="lazy" width="360" height="540" />
 						</li>
-						<li>The UDID is then displayed. <strong>Copy it</strong> and switch back to this form.</li>
+						<li>
+							Open <strong>Settings &gt; General &gt; VPN &amp; Device Management</strong> (on older
+							iPhones: <strong>Profiles &amp; Device Management</strong>), tap the downloaded profile,
+							then tap <strong>Install</strong> in the top-right corner and enter your passcode.
+							<img class="shot" src={udidStep2} alt="iOS Settings screen showing the UDID Device Profile with an Install button" loading="lazy" width="360" height="540" />
+						</li>
+						<li>
+							Once you see the UDID displayed, <strong>copy it and paste it in the box below</strong>.
+							<img class="shot" src={udidStep3} alt="Safari showing Your UDID with the code and a Copy button" loading="lazy" width="360" height="540" />
+						</li>
 					</ol>
 					<p class="aside">
 						On a computer instead? Connect your iPhone and find the UDID in <strong>Finder</strong> on
@@ -728,6 +742,15 @@
 		white-space: nowrap;
 	}
 
+	.shot {
+		display: block;
+		margin: 10px auto 2px;
+		width: 190px;
+		height: auto;
+		border-radius: 16px;
+		border: 1px solid rgb(0 20 49 / 0.12);
+		box-shadow: 0 6px 16px rgb(0 20 49 / 0.08);
+	}
 	.udid-link {
 		display: inline-flex;
 		align-items: center;
