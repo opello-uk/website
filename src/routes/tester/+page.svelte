@@ -13,7 +13,7 @@
 	type SendState = 'idle' | 'sending' | 'error' | 'done';
 
 	let step = $state(0);
-	const LAST = 6; // numbered steps (the welcome screen is step 0, not counted)
+	const LAST = 5; // numbered steps (the welcome screen is step 0, not counted)
 	// Step 1 is the device gate: only continue on the device you'll test with.
 	// bind:group on radios yields the radio's string value, not a boolean ('yes'/'no').
 	let onDevice = $state<'yes' | 'no' | ''>('');
@@ -49,8 +49,8 @@
 		if (step === 1) return onDevice !== '';
 		if (step === 2) return nameOk && emailOk;
 		if (step === 3) return platform !== '';
-		if (step === 5) return identifierOk;
-		if (step === 6) return willing === true;
+		if (step === 4) return identifierOk;
+		if (step === 5) return willing === true;
 		return true;
 	});
 
@@ -286,6 +286,22 @@
 							<img class="shot" src={udidStep3} alt="Safari showing Your UDID with the code and a Copy button" loading="lazy" width="360" height="540" />
 						</li>
 					</ol>
+					<div class="f paste-box">
+						<label for="t-id">Your UDID</label>
+						<textarea
+							id="t-id"
+							rows="2"
+							autocapitalize="off"
+							autocomplete="off"
+							spellcheck="false"
+							bind:value={identifier}
+						></textarea>
+						{#if identifier.trim() && udidLooksValid}
+							<p class="hint ok">Looks like a valid UDID.</p>
+						{:else if identifier.trim()}
+							<p class="hint">We'll check the format on our side — paste it as it is.</p>
+						{/if}
+					</div>
 					<p class="aside">
 						On a computer instead? Connect your iPhone and find the UDID in <strong>Finder</strong> on
 						Mac, or the <strong>Apple Devices app</strong> on Windows. You can remove the profile from
@@ -301,45 +317,21 @@
 						<li>Open the <strong>Play Store</strong> on this phone.</li>
 						<li>Tap your <strong>profile icon</strong> (top corner).</li>
 						<li>
-							Check which <strong>Gmail account</strong> you're signed into. That address is what
-							you'll enter next.
+							Check which <strong>Gmail account</strong> you're signed into, then enter it in the
+							box below.
 						</li>
 					</ol>
-				{:else if step === 6}
-					{#if platform === 'iphone'}
-						<h1>Paste your UDID</h1>
-						<p class="lede">Paste the code you copied from the lookup tool.</p>
-						<div class="f">
-							<label for="t-id">UDID</label>
-							<textarea
-								id="t-id"
-								rows="3"
-								autocapitalize="off"
-								autocomplete="off"
-								spellcheck="false"
-								bind:value={identifier}
-							></textarea>
-							{#if identifier.trim() && udidLooksValid}
-								<p class="hint ok">Looks like a valid UDID.</p>
-							{:else if identifier.trim()}
-								<p class="hint">We'll check the format on our side — paste it as it is.</p>
-							{/if}
-						</div>
-					{:else}
-						<h1>Your Play Store email</h1>
-						<p class="lede">The Gmail address your phone uses for the Play Store.</p>
-						<div class="f">
-							<label for="t-id">Play Store email</label>
-							<input
-								id="t-id"
-								type="email"
-								inputmode="email"
-								autocomplete="email"
-								bind:value={identifier}
-							/>
-						</div>
-					{/if}
-				{:else if step === 6}
+					<div class="f paste-box">
+						<label for="t-id">Play Store email</label>
+						<input
+							id="t-id"
+							type="email"
+							inputmode="email"
+							autocomplete="email"
+							bind:value={identifier}
+						/>
+					</div>
+				{:else if step === 5}
 					<h1>One last thing</h1>
 					<p class="lede">A quick word about feedback.</p>
 					<div class="consent-q">
@@ -742,6 +734,13 @@
 		white-space: nowrap;
 	}
 
+	.paste-box {
+		margin-top: 16px;
+		padding: 14px;
+		background: rgb(0 20 49 / 0.03);
+		border: 1px solid rgb(0 20 49 / 0.12);
+		border-radius: 14px;
+	}
 	.shot {
 		display: block;
 		margin: 10px auto 2px;
