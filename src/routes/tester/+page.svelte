@@ -370,6 +370,12 @@
 	:global(.tester-light) {
 		--rule: rgb(0 20 49 / 0.12);
 		--muted: rgb(0 20 49 / 0.55);
+		color: var(--deep);
+	}
+	/* Light-theme literals: every remaining light-on-dark tint flips to navy-on-paper. */
+	.tester-light :global(h1),
+	.tester-light h1 {
+		color: var(--deep);
 	}
 
 	.page {
@@ -510,7 +516,7 @@
 	.opt {
 		letter-spacing: 0.08em;
 		text-transform: none;
-		color: rgba(233, 228, 224, 0.4);
+		color: rgb(0 20 49 / 0.45);
 	}
 	input[type='text'],
 	input[type='email'],
@@ -546,7 +552,7 @@
 		margin: 9px 0 0;
 		font-size: 12.5px;
 		line-height: 1.5;
-		color: rgba(233, 228, 224, 0.55);
+		color: rgb(0 20 49 / 0.6);
 	}
 	.hint.ok {
 		color: #9fd8b4;
@@ -648,7 +654,7 @@
 		grid-template-rows: auto auto;
 		column-gap: 12px;
 		align-items: center;
-		border: 1px solid rgba(233, 228, 224, 0.22);
+		border: 1px solid rgb(0 20 49 / 0.22);
 		border-radius: 14px;
 		padding: 14px 16px;
 		cursor: pointer;
@@ -674,7 +680,7 @@
 	.c-sub {
 		grid-column: 2;
 		font-size: 12.5px;
-		color: rgba(233, 228, 224, 0.55);
+		color: rgb(0 20 49 / 0.6);
 	}
 	.sr {
 		position: absolute;
@@ -697,7 +703,7 @@
 		padding: 0 0 14px 40px;
 		font-size: 0.96rem;
 		line-height: 1.55;
-		color: rgba(233, 228, 224, 0.85);
+		color: rgb(0 20 49 / 0.85);
 	}
 	.steps li::before {
 		content: counter(s);
@@ -725,7 +731,7 @@
 		border-radius: 0 12px 12px 0;
 		font-size: 13px;
 		line-height: 1.55;
-		color: rgba(233, 228, 224, 0.7);
+		color: rgb(0 20 49 / 0.7);
 	}
 
 	.consent-q {
@@ -782,11 +788,11 @@
 	}
 	.ghost {
 		background: transparent;
-		border: 1px solid rgba(233, 228, 224, 0.28);
+		border: 1px solid rgb(0 20 49 / 0.28);
 		color: var(--muted);
 	}
 	.ghost:hover:not(:disabled) {
-		border-color: rgba(233, 228, 224, 0.55);
+		border-color: rgb(0 20 49 / 0.6);
 		color: var(--deep);
 	}
 	.primary {
