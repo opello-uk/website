@@ -8,8 +8,8 @@
 	type Platform = 'iphone' | 'android' | '';
 	type SendState = 'idle' | 'sending' | 'error' | 'done';
 
-	let step = $state(1);
-	const LAST = 6;
+	let step = $state(0);
+	const LAST = 6; // numbered steps (the welcome screen is step 0, not counted)
 	// Step 1 is the device gate: only continue on the device you'll test with.
 	let onDevice = $state<boolean | null>(null);
 
@@ -19,6 +19,7 @@
 	let device = $state('');
 	let identifier = $state('');
 	let willing = $state<boolean | null>(null);
+	let privacyOk = $state(false);
 
 	let sendState = $state<SendState>('idle');
 	let sendError = $state('');
@@ -38,6 +39,7 @@
 	);
 
 	const canNext = $derived.by(() => {
+		if (step === 0) return privacyOk === true;
 		if (step === 1) return onDevice === true;
 		if (step === 2) return nameOk && emailOk;
 		if (step === 3) return platform !== '';
@@ -120,6 +122,7 @@
 		</div>
 	{:else}
 		<div class="shell">
+			{#if step > 0}
 			<div class="progress" aria-hidden="true">
 				{#each Array(LAST) as _, i (i)}
 					<span class="dot" class:done={i + 1 < step} class:current={i + 1 === step}></span>
@@ -127,9 +130,42 @@
 				<span class="bar" style="width:{((step - 1) / (LAST - 1)) * 100}%"></span>
 			</div>
 			<p class="step-count">Step {step} of {LAST}</p>
+			{/if}
 
 			<form class="card" onsubmit={(e) => { e.preventDefault(); next(); }} novalidate>
-				{#if step === 1}
+				{#if step === 0}
+					<h1>Welcome to the Opello tester registration</h1>
+					<p class="lede">
+						Thank you for helping us test Opello before it reaches the app stores. This
+						short registration takes about two minutes.
+					</p>
+					<ul class="intro-points">
+						<li>
+							<strong>What we'll collect:</strong> your name, email address and, for
+							iPhone testers, your device's UDID. Android testers just confirm the
+							Google&nbsp;Play email on their device.
+						</li>
+						<li>
+							<strong>What a UDID is:</strong> a random string of letters and numbers
+							that identifies the <em>device model</em>, not you. It looks like
+							<code>00007030-00183X021E8402E</code>. It contains no personal
+							information whatsoever.
+						</li>
+						<li>
+							<strong>What we can't do:</strong> see your photos, messages, apps or
+							anything else on your phone. The UDID does one job only - it lets our
+							technology partner build a pre-app-store version of the app that is
+							licensed to install on your exact device. That's all it's for.
+						</li>
+					</ul>
+					<label class="privacy" for="t-privacy">
+						<input id="t-privacy" type="checkbox" bind:checked={privacyOk} />
+						<span>
+							I have read and agree to the Opello
+							<a href="/privacy/" target="_blank" rel="noopener">privacy policy</a>.
+						</span>
+					</label>
+				{:else if step === 1}
 					<h1>First things first</h1>
 					<p class="lede">
 						Are you currently using the device you'll be testing with? Android and iOS are
@@ -550,6 +586,54 @@
 	}
 	@media (prefers-reduced-motion: reduce) {
 		.qr-wrap { animation: none; }
+	}
+	.intro-points {
+		margin: 14px 0 4px;
+		padding: 0;
+		list-style: none;
+		display: grid;
+		gap: 10px;
+	}
+	.intro-points li {
+		font-size: 0.9rem;
+		line-height: 1.55;
+		padding: 10px 12px;
+		background: rgb(0 20 49 / 0.03);
+		border-radius: 12px;
+		color: var(--deep);
+	}
+	.intro-points strong {
+		font-weight: 600;
+	}
+	.intro-points code {
+		font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+		font-size: 0.78rem;
+		background: rgb(0 20 49 / 0.06);
+		border-radius: 6px;
+		padding: 1px 5px;
+		word-break: break-all;
+	}
+	.privacy {
+		margin-top: 14px;
+		display: flex;
+		gap: 10px;
+		align-items: flex-start;
+		font-size: 0.88rem;
+		line-height: 1.5;
+		color: var(--deep);
+		cursor: pointer;
+	}
+	.privacy input {
+		accent-color: var(--peach);
+		width: 18px;
+		height: 18px;
+		margin-top: 2px;
+		flex: none;
+	}
+	.privacy a {
+		color: var(--deep);
+		text-decoration: underline;
+		text-underline-offset: 2px;
 	}
 	.choices {
 		display: grid;
