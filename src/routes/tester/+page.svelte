@@ -329,6 +329,13 @@
 </main>
 
 <style>
+	/* Light theme overrides for the shared tokens (Vinay, 2026-11-30): the global
+	   :root values are tuned for dark pages; this page redefines the neutral pair. */
+	:global(.tester-light) {
+		--rule: rgb(0 20 49 / 0.12);
+		--muted: rgb(0 20 49 / 0.55);
+	}
+
 	.page {
 		position: relative;
 		min-height: 100svh;
@@ -344,11 +351,12 @@
 		inset: 0;
 		z-index: -1;
 		pointer-events: none;
+		/* Light theme (Vinay, 2026-11-30): warm paper, soft peach glow top-right,
+		   faint clay wash bottom-left. Dark navy reserved for the completion screen. */
 		background:
-			radial-gradient(48% 46% at 100% 0%, rgba(245, 136, 81, 0.26) 0%, rgba(245, 136, 81, 0.06) 48%, transparent 76%),
-			radial-gradient(70% 64% at 78% 30%, rgba(0, 96, 148, 0.45) 0%, rgba(0, 83, 133, 0.14) 48%, transparent 78%),
-			radial-gradient(60% 60% at 0% 100%, rgba(1, 10, 24, 0.7) 0%, transparent 70%),
-			linear-gradient(200deg, #0d3554 0%, #04203a 42%, #021429 100%);
+			radial-gradient(52% 48% at 100% 0%, rgba(245, 136, 81, 0.20) 0%, rgba(245, 136, 81, 0.05) 48%, transparent 76%),
+			radial-gradient(64% 58% at 0% 100%, rgba(233, 228, 224, 0.5) 0%, transparent 70%),
+			linear-gradient(200deg, #fffdfb 0%, #f7f2ee 55%, #f3ece6 100%);
 	}
 
 	header,
@@ -377,7 +385,7 @@
 	footer {
 		margin-top: 34px;
 		font-size: 12px;
-		color: rgba(233, 228, 224, 0.45);
+		color: rgba(0, 20, 49, 0.5);
 	}
 	.foot-right {
 		display: inline-flex;
@@ -405,7 +413,7 @@
 		width: 9px;
 		height: 9px;
 		border-radius: 50%;
-		background: rgba(233, 228, 224, 0.22);
+		background: rgb(0 20 49 / 0.18);
 		transition: background 300ms var(--ease), transform 300ms var(--ease);
 	}
 	.dot.current {
@@ -433,7 +441,8 @@
 	}
 
 	.card {
-		background: rgba(233, 228, 224, 0.05);
+		background: #ffffff;
+		box-shadow: 0 10px 30px rgb(0 20 49 / 0.07);
 		border: 1px solid var(--rule);
 		border-radius: 20px;
 		padding: clamp(22px, 5vw, 34px);
@@ -472,10 +481,10 @@
 	textarea {
 		width: 100%;
 		box-sizing: border-box;
-		background: rgba(0, 0, 0, 0.22);
-		border: 1px solid rgba(233, 228, 224, 0.22);
+		background: #ffffff;
+		border: 1px solid rgb(0 20 49 / 0.16);
 		border-radius: 12px;
-		color: var(--clay);
+		color: var(--deep);
 		font: inherit;
 		font-size: 1rem;
 		padding: 12px 14px;
@@ -513,7 +522,8 @@
 	.qr-wrap {
 		margin-top: 18px;
 		padding: 18px;
-		background: rgb(255 255 255 / 0.04);
+		background: #ffffff;
+		border: 1px solid rgb(0 20 49 / 0.1);
 		border: 1px solid rgb(245 136 81 / 0.35);
 		border-radius: 16px;
 		display: grid;
@@ -561,11 +571,11 @@
 		transition: border-color 200ms var(--ease), background 200ms var(--ease);
 	}
 	.choice:hover {
-		border-color: rgba(233, 228, 224, 0.45);
+		border-color: rgba(0, 20, 49, 0.5);
 	}
 	.choice.sel {
 		border-color: var(--peach);
-		background: rgba(245, 136, 81, 0.08);
+		background: rgba(245, 136, 81, 0.1);
 	}
 	.choice input {
 		grid-row: 1 / span 2;
@@ -620,7 +630,7 @@
 		font-size: 12px;
 	}
 	.steps strong {
-		color: var(--clay);
+		color: var(--deep);
 		font-weight: 500;
 	}
 	.aside {
@@ -693,7 +703,7 @@
 	}
 	.ghost:hover:not(:disabled) {
 		border-color: rgba(233, 228, 224, 0.55);
-		color: var(--clay);
+		color: var(--deep);
 	}
 	.primary {
 		background: var(--peach);
