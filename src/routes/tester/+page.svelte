@@ -99,7 +99,7 @@
 	<meta name="googlebot" content="noindex, nofollow" />
 </svelte:head>
 
-<main class="page">
+<main class="page tester-light">
 	<div class="ground" aria-hidden="true"></div>
 
 	<header>
