@@ -262,8 +262,8 @@
 							switch back to this form afterwards.
 						</li>
 						<li>
-							Go to a UDID lookup tool, such as <strong>udid.io</strong> (or your preferred one), and
-							tap <strong>Get My UDID</strong>.
+							Click on this site below, and then tap <strong>Get My UDID</strong>:
+							<a class="udid-link" href="https://udid.io" target="_blank" rel="noopener noreferrer">udid.io</a>
 						</li>
 						<li>
 							Allow the configuration profile to download, then install it via
@@ -728,6 +728,26 @@
 		white-space: nowrap;
 	}
 
+	.udid-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		margin-top: 8px;
+		background: var(--peach);
+		color: var(--deep);
+		font-weight: 600;
+		font-size: 0.95rem;
+		padding: 12px 22px;
+		border-radius: 999px;
+		text-decoration: none;
+		transition: transform 200ms var(--ease), box-shadow 200ms var(--ease);
+	}
+	@media (hover: hover) and (pointer: fine) {
+		.udid-link:hover {
+			transform: translateY(-1px);
+			box-shadow: 0 8px 18px rgb(245 136 81 / 0.35);
+		}
+	}
 	.steps {
 		margin: 0 0 18px;
 		padding: 0;
