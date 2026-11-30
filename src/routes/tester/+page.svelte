@@ -11,7 +11,8 @@
 	let step = $state(0);
 	const LAST = 6; // numbered steps (the welcome screen is step 0, not counted)
 	// Step 1 is the device gate: only continue on the device you'll test with.
-	let onDevice = $state<boolean | null>(null);
+	// bind:group on radios yields the radio's string value, not a boolean ('yes'/'no').
+	let onDevice = $state<'yes' | 'no' | ''>('');
 	let qrShown = $state(false);
 
 	let name = $state('');
@@ -41,7 +42,7 @@
 
 	const canNext = $derived.by(() => {
 		if (step === 0) return privacyOk === true;
-		if (step === 1) return onDevice !== null;
+		if (step === 1) return onDevice !== '';
 		if (step === 2) return nameOk && emailOk;
 		if (step === 3) return platform !== '';
 		if (step === 5) return identifierOk;
@@ -52,7 +53,7 @@
 	function next() {
 		if (step === 1 && !touched) touched = true;
 		if (!canNext) return;
-		if (step === 1 && onDevice === false) {
+		if (step === 1 && onDevice === 'no') {
 			qrShown = true;
 			return;
 		}
@@ -195,12 +196,12 @@
 					</p>
 					<fieldset class="choices">
 						<legend class="sr">Using your test device now?</legend>
-						<label class="choice" class:sel={onDevice === true}>
+						<label class="choice" class:sel={onDevice === 'yes'}>
 							<input type="radio" name="ondevice" value="yes" bind:group={onDevice} />
 							<span class="c-title">Yes, I'm on it</span>
 							<span class="c-sub">Let's continue on this device</span>
 						</label>
-						<label class="choice" class:sel={onDevice === false}>
+						<label class="choice" class:sel={onDevice === 'no'}>
 							<input type="radio" name="ondevice" value="no" bind:group={onDevice} />
 							<span class="c-title">No, another device</span>
 							<span class="c-sub">I'll switch over</span>
