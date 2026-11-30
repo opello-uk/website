@@ -307,7 +307,7 @@
 						Mac, or the <strong>Apple Devices app</strong> on Windows. You can remove the profile from
 						Settings afterwards if you'd like.
 					</p>
-				{:else if step === 3}
+				{:else if step === 4 && platform === 'android'}
 					<h1>Find your Play Store email</h1>
 					<p class="lede">
 						We send the test version of the app through Google Play, so we need the Google account
