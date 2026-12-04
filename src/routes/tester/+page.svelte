@@ -214,7 +214,11 @@
 					
 				{:else if step === 2}
 					<h1>Let's start with you</h1>
-					<p class="lede">Your name and email, so we know who to invite.</p>
+					<p class="lede">
+						Your name and email, so we know who to invite. iPhone testers: use the email
+						address associated with your <strong>Apple ID</strong>. Android testers: use
+						your <strong>Google Play Store email</strong>.
+					</p>
 					<div class="f">
 						<label for="t-name">Full name</label>
 						<input id="t-name" type="text" autocomplete="name" bind:value={name} />
