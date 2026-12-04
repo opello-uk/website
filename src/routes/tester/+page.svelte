@@ -212,7 +212,7 @@
 						</label>
 					</fieldset>
 					
-				{:else if step === 3}
+				{:else if step === 2}
 					<h1>Your phone</h1>
 					<p class="lede">What are you testing on?</p>
 					<fieldset class="choices">
@@ -232,7 +232,7 @@
 						<label for="t-device">Device make and model <span class="opt">optional</span></label>
 						<input id="t-device" type="text" placeholder="e.g. iPhone 15 Pro" bind:value={device} />
 					</div>
-				{:else if step === 2}
+				{:else if step === 3}
 					<h1>Let's start with you</h1>
 					<p class="lede">
 						Your name and the email we should send the invite to.
