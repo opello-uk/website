@@ -235,16 +235,21 @@
 				{:else if step === 2}
 					<h1>Let's start with you</h1>
 					<p class="lede">
-						Your name and email, so we know who to invite. iPhone testers: use the email
-						address associated with your <strong>Apple ID</strong>. Android testers: use
-						your <strong>Google Play Store email</strong>.
+						Your name and the email we should send the invite to.
+						{#if platform === 'iphone'}
+							Make sure it's the address associated with your <strong>Apple&nbsp;ID</strong>.
+						{:else if platform === 'android'}
+							Make sure it's the <strong>Google&nbsp;Play&nbsp;Store email</strong> on your phone.
+						{/if}
 					</p>
 					<div class="f">
 						<label for="t-name">Full name</label>
 						<input id="t-name" type="text" autocomplete="name" bind:value={name} />
 					</div>
 					<div class="f">
-						<label for="t-email">Email</label>
+						<label for="t-email">
+							{#if platform === 'iphone'}Email (your Apple ID email){:else if platform === 'android'}Email (your Play Store email){:else}Email{/if}
+						</label>
 						<input
 							id="t-email"
 							type="email"
@@ -254,8 +259,11 @@
 							aria-describedby="t-email-note"
 							bind:value={email}
 						/>
+						<p class="hint" id="t-email-note">
+							{#if platform === 'iphone'}Check in Settings: tap your name at the top - the email under Apple ID is the one to use.{:else if platform === 'android'}Open the Play Store and tap your profile icon - the Gmail shown is the one to use.{:else}The address we send the test invite to.{/if}
+						</p>
 						{#if touched && email.trim() && !emailOk}
-							<p class="hint warn" id="t-email-note">That email address doesn't look quite right.</p>
+							<p class="hint warn">That email address doesn't look quite right.</p>
 						{/if}
 					</div>
 				{:else if step === 4 && platform === 'iphone'}
