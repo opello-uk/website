@@ -47,8 +47,8 @@
 	const canNext = $derived.by(() => {
 		if (step === 0) return privacyOk === true;
 		if (step === 1) return onDevice !== '';
-		if (step === 2) return nameOk && emailOk;
-		if (step === 3) return platform !== '';
+		if (step === 2) return platform !== '';
+		if (step === 3) return nameOk && emailOk;
 		if (step === 4) return identifierOk;
 		if (step === 5) return willing === true;
 		return true;
@@ -212,6 +212,26 @@
 						</label>
 					</fieldset>
 					
+				{:else if step === 3}
+					<h1>Your phone</h1>
+					<p class="lede">What are you testing on?</p>
+					<fieldset class="choices">
+						<legend class="sr">Device platform</legend>
+						<label class="choice" class:sel={platform === 'iphone'}>
+							<input type="radio" name="platform" value="iphone" bind:group={platform} />
+							<span class="c-title">iPhone</span>
+							<span class="c-sub">iPad works the same way</span>
+						</label>
+						<label class="choice" class:sel={platform === 'android'}>
+							<input type="radio" name="platform" value="android" bind:group={platform} />
+							<span class="c-title">Android</span>
+							<span class="c-sub">Any make or model</span>
+						</label>
+					</fieldset>
+					<div class="f">
+						<label for="t-device">Device make and model <span class="opt">optional</span></label>
+						<input id="t-device" type="text" placeholder="e.g. iPhone 15 Pro" bind:value={device} />
+					</div>
 				{:else if step === 2}
 					<h1>Let's start with you</h1>
 					<p class="lede">
@@ -237,26 +257,6 @@
 						{#if touched && email.trim() && !emailOk}
 							<p class="hint warn" id="t-email-note">That email address doesn't look quite right.</p>
 						{/if}
-					</div>
-				{:else if step === 3}
-					<h1>Your phone</h1>
-					<p class="lede">What are you testing on?</p>
-					<fieldset class="choices">
-						<legend class="sr">Device platform</legend>
-						<label class="choice" class:sel={platform === 'iphone'}>
-							<input type="radio" name="platform" value="iphone" bind:group={platform} />
-							<span class="c-title">iPhone</span>
-							<span class="c-sub">iPad works the same way</span>
-						</label>
-						<label class="choice" class:sel={platform === 'android'}>
-							<input type="radio" name="platform" value="android" bind:group={platform} />
-							<span class="c-title">Android</span>
-							<span class="c-sub">Any make or model</span>
-						</label>
-					</fieldset>
-					<div class="f">
-						<label for="t-device">Device make and model <span class="opt">optional</span></label>
-						<input id="t-device" type="text" placeholder="e.g. iPhone 15 Pro" bind:value={device} />
 					</div>
 				{:else if step === 4 && platform === 'iphone'}
 					<h1>Get your UDID</h1>
