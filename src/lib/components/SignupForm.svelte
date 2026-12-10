@@ -5,6 +5,8 @@
 	// Sign-ups go straight to the Opello waitlist Zap (Zapier catch hook); the Zap
 	// stores them, so the form does not depend on any Opello-run backend. Field
 	// names match what the hook already received from the old service's fan-out.
+	// Sent as a CORS-safelisted form body: Zapier does not answer preflights for
+	// application/json, and URLSearchParams fields still parse into the Zap.
 	const ENDPOINT = 'https://hooks.zapier.com/hooks/catch/28517696/4r2tzxh/';
 	const DEFAULT_NOTE = '';
 	const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i;
@@ -32,8 +34,7 @@
 		try {
 			const res = await fetch(ENDPOINT, {
 				method: 'POST',
-				headers: { 'content-type': 'application/json' },
-				body: JSON.stringify({
+				body: new URLSearchParams({
 					email: value,
 					source: 'coming-soon',
 					consent_version: CONSENT_VERSION,
