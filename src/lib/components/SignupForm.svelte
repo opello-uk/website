@@ -2,8 +2,10 @@
 	import { tick } from 'svelte';
 	import { CONSENT_TEXT, CONSENT_VERSION } from '#lib/consent';
 
-	// Signups are stored by the Opello signup service (Postgres-backed).
-	const ENDPOINT = 'https://webbie-at-blubridge-cvqap.skydive.app/opello/api/subscribe';
+	// Sign-ups go straight to the Opello waitlist Zap (Zapier catch hook); the Zap
+	// stores them, so the form does not depend on any Opello-run backend. Field
+	// names match what the hook already received from the old service's fan-out.
+	const ENDPOINT = 'https://hooks.zapier.com/hooks/catch/28517696/4r2tzxh/';
 	const DEFAULT_NOTE = '';
 	const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i;
 
@@ -31,7 +33,12 @@
 			const res = await fetch(ENDPOINT, {
 				method: 'POST',
 				headers: { 'content-type': 'application/json' },
-				body: JSON.stringify({ email: value, source: 'coming-soon', consent: CONSENT_VERSION })
+				body: JSON.stringify({
+					email: value,
+					source: 'coming-soon',
+					consent_version: CONSENT_VERSION,
+					registered_at: new Date().toISOString()
+				})
 			});
 			if (!res.ok) throw new Error(String(res.status));
 			status = 'done';
