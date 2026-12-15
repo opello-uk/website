@@ -62,6 +62,7 @@
 		<span>opello.co.uk</span>
 		<span class="foot-right">
 			<span>Opello Ltd</span>
+			<a href={resolve('/help')}>Help</a>
 			<a href={resolve('/privacy')}>Privacy</a>
 		</span>
 	</footer>
