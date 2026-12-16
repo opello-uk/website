@@ -27,13 +27,13 @@ Two seed cheques worth a glance. **helloBill** emerged from stealth with €4.1m
 
 And **Initiativ** banked €4m (ISAI leading, Vireo co-leading) for InEx, a commodities trading and settlement exchange — less gossip-worthy until you remember how many London platforms have quietly made fortunes in the unglamorous plumbing of commodity markets.
 
-## Musical chairs
+## Close to home
 
-The seat-swapping was unusually brisk this fortnight. **David Sear** — co-founder of Worldpay, former Skrill CEO — has come back from executive retirement to chair Freemarket, the B2B cross-border shop that launched a Tether-settled liquidity product in September. Outgoing chair and CEO Andrew Adams keeps his shares; a permanent CEO is still TBD.
+The week on the e-money beat. **Rain buys its rails.** The US stablecoin platform has acquired Dipocket — an FCA-authorised e-money institution holding Visa and Mastercard memberships across the EEA and UK. The prize is the stack every UK money app runs on: an e-money licence, scheme seats, Faster Payments access. Rain bought it off the shelf rather than spending years earning it.
 
-**Funding Circle** has tapped Rob Straathof, late of Liberis (where he spent a decade turning a single-market lender into a $4bn embedded-finance platform) to succeed Lisa Jacobs, who departs by September 2027. Subject to the usual regulatory nod.
+**Open banking gets chatty.** TrueLayer's new "for Agents" tool lets UK consumers plug Claude into live bank data over regulated open banking — read-only, consent granted in the banking app, revocable with a tap. It follows November's first agentic Pay by Bank payment in the FCA's Supercharged Sandbox. The robots now check your balance before they shop for you.
 
-Elsewhere: **John Natalizia**, the Snoop co-founder, has been made permanent CEO of Vanquis after three months holding the fort; **David Gallihawk** leaves Experian to run intelliflo, ending co-founder Nick Eatock's 22-year tenure; and **Hadley Simons** moves from Sarasin & Partners to become Apex Group's UK CEO in February.
+**Non-banks beat the clock.** Fire has become one of the first non-bank payment providers in Ireland and the UK to switch on SEPA Instant — six months ahead of the EU's April 2027 deadline for e-money and payment institutions. The plumbing licence is quietly becoming a first-class ticket.
 
 ## Worth a raised eyebrow
 
@@ -59,4 +59,4 @@ Starling, meanwhile, turned its Gemini-powered Assistant properly agentic on 9 D
 
 ---
 
-~820 words. Facts sourced per claims register; figures verbatim from cited outlets.
+~830 words. Facts sourced per claims register; figures verbatim from cited outlets. Musical chairs removed and "Close to home" added 16 Dec at Vinay's instruction.
