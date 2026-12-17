@@ -6,6 +6,8 @@
 	import udidStep3 from '#lib/assets/tester/udid-step3.jpg';
 
 	// Submissions go straight to the Ops Zapier catch hook (tester registrations).
+	// POSTed form-encoded, not JSON: Zapier's OPTIONS reply lacks
+	// access-control-allow-headers, so application/json is preflight-blocked.
 	const ENDPOINT = 'https://hooks.zapier.com/hooks/catch/28517696/4r25cjh/';
 	const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i;
 
@@ -81,15 +83,14 @@
 		try {
 			const res = await fetch(ENDPOINT, {
 				method: 'POST',
-				headers: { 'content-type': 'application/json' },
-				body: JSON.stringify({
+				body: new URLSearchParams({
 					name: name.trim(),
 					email: email.trim(),
 					platform,
 					device_make_model: device.trim(),
 					identifier_type: platform === 'iphone' ? 'udid' : 'play_store_email',
 					identifier: identifier.trim(),
-					willing_feedback: willing === true,
+					willing_feedback: String(willing === true),
 					registered_at: new Date().toISOString()
 				})
 			});
