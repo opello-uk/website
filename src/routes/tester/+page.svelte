@@ -5,10 +5,9 @@
 	import udidStep2 from '#lib/assets/tester/udid-step2.jpg';
 	import udidStep3 from '#lib/assets/tester/udid-step3.jpg';
 
-	// Submissions go straight to the Ops Zapier catch hook (tester registrations).
-	// POSTed form-encoded, not JSON: Zapier's OPTIONS reply lacks
-	// access-control-allow-headers, so application/json is preflight-blocked.
-	const ENDPOINT = 'https://hooks.zapier.com/hooks/catch/28517696/4r25cjh/';
+	// Submissions go to the Opello tester API (Neon-backed, forwards to the Ops
+	// Zapier hook). POSTed form-encoded, not JSON: avoids the CORS preflight.
+	const ENDPOINT = 'https://opello-tester-api.onrender.com/api/tester';
 	const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i;
 
 	type Platform = 'iphone' | 'android' | '';
