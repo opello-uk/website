@@ -77,34 +77,46 @@
 		step = Math.max(step - 1, 1);
 	}
 
+	const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
 	async function submit() {
 		sendState = 'sending';
-		try {
-			const res = await fetch(ENDPOINT, {
-				method: 'POST',
-				body: new URLSearchParams({
-					name: name.trim(),
-					email: email.trim(),
-					platform,
-					device_make_model: device.trim(),
-					identifier_type: platform === 'iphone' ? 'udid' : 'play_store_email',
-					identifier: identifier.trim(),
-					willing_feedback: String(willing === true),
-					registered_at: new Date().toISOString()
-				})
+		const body = () =>
+			new URLSearchParams({
+				name: name.trim(),
+				email: email.trim(),
+				platform,
+				device_make_model: device.trim(),
+				identifier_type: platform === 'iphone' ? 'udid' : 'play_store_email',
+				identifier: identifier.trim(),
+				willing_feedback: String(willing === true),
+				registered_at: new Date().toISOString()
 			});
-			if (res.status === 429) {
-				sendState = 'error';
-				sendError = "We're receiving a lot of registrations right now. Give it a moment and try again.";
-				return;
+		// The API is on a free Render plan and cold-starts after idle — retry for
+		// ~2 minutes so a waking service still lands the registration.
+		const deadline = Date.now() + 120_000;
+		for (;;) {
+			try {
+				const res = await fetch(ENDPOINT, { method: 'POST', body: body() });
+				if (res.status === 429) {
+					sendState = 'error';
+					sendError =
+						"We're receiving a lot of registrations right now. Give it a moment and try again.";
+					return;
+				}
+				if (res.ok) {
+					sendState = 'done';
+					return;
+				}
+			} catch {
+				// network hiccup or cold start — fall through to the retry check
 			}
-			if (!res.ok) throw new Error(String(res.status));
-			sendState = 'done';
-		} catch {
-			sendState = 'error';
-			sendError =
-				'We could not reach the server. Check your connection and try again in a moment.';
+			if (Date.now() > deadline) break;
+			await sleep(8_000);
 		}
+		sendState = 'error';
+		sendError =
+			'We could not reach the server. Check your connection and try again in a moment.';
 	}
 </script>
 
