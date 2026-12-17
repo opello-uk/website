@@ -5,9 +5,10 @@
 	import udidStep2 from '#lib/assets/tester/udid-step2.jpg';
 	import udidStep3 from '#lib/assets/tester/udid-step3.jpg';
 
-	// Submissions go to the Opello tester API (Neon-backed, forwards to the Ops
-	// Zapier hook). POSTed form-encoded, not JSON: avoids the CORS preflight.
-	const ENDPOINT = 'https://opello-tester-api.onrender.com/api/tester';
+	// Submissions go straight to the Ops Zapier catch hook (tester registrations).
+	// mode:'no-cors' + form-encoded: Zapier's reply is unreadable cross-origin,
+	// so a fetch that doesn't throw means the registration was accepted.
+	const ENDPOINT = 'https://hooks.zapier.com/hooks/catch/28517696/4r25cjh/';
 	const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i;
 
 	type Platform = 'iphone' | 'android' | '';
@@ -92,27 +93,16 @@
 				willing_feedback: String(willing === true),
 				registered_at: new Date().toISOString()
 			});
-		// The API is on a free Render plan and cold-starts after idle — retry for
-		// ~2 minutes so a waking service still lands the registration.
-		const deadline = Date.now() + 120_000;
-		for (;;) {
+		// Opaque response — status is unreadable, so success = no network error.
+		// One retry covers transient blips.
+		for (let attempt = 0; attempt < 2; attempt++) {
 			try {
-				const res = await fetch(ENDPOINT, { method: 'POST', body: body() });
-				if (res.status === 429) {
-					sendState = 'error';
-					sendError =
-						"We're receiving a lot of registrations right now. Give it a moment and try again.";
-					return;
-				}
-				if (res.ok) {
-					sendState = 'done';
-					return;
-				}
+				await fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', body: body() });
+				sendState = 'done';
+				return;
 			} catch {
-				// network hiccup or cold start — fall through to the retry check
+				await sleep(4_000);
 			}
-			if (Date.now() > deadline) break;
-			await sleep(8_000);
 		}
 		sendState = 'error';
 		sendError =
