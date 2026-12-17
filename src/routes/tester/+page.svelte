@@ -5,8 +5,8 @@
 	import udidStep2 from '#lib/assets/tester/udid-step2.jpg';
 	import udidStep3 from '#lib/assets/tester/udid-step3.jpg';
 
-	// Submissions land on the Opello tester service (Postgres-backed).
-	const ENDPOINT = 'https://webbie-at-blubridge-cvqap.skydive.app/opello/api/tester';
+	// Submissions go straight to the Ops Zapier catch hook (tester registrations).
+	const ENDPOINT = 'https://hooks.zapier.com/hooks/catch/28517696/4r25cjh/';
 	const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i;
 
 	type Platform = 'iphone' | 'android' | '';
@@ -89,7 +89,8 @@
 					device_make_model: device.trim(),
 					identifier_type: platform === 'iphone' ? 'udid' : 'play_store_email',
 					identifier: identifier.trim(),
-					willing_feedback: willing === true
+					willing_feedback: willing === true,
+					registered_at: new Date().toISOString()
 				})
 			});
 			if (res.status === 429) {
