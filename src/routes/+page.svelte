@@ -1,12 +1,10 @@
 <script lang="ts">
 	import Wordmark from '#lib/components/Wordmark.svelte';
 	import Ring from '#lib/components/Ring.svelte';
-	import SignupForm from '#lib/components/SignupForm.svelte';
 	import { resolve } from '$app/paths';
 
-	const title = 'Opello — More freedom. Fewer barriers.';
-	const description =
-		'Opello is coming soon. Sign up to hear when we launch.';
+	const title = 'Opello';
+	const description = 'Opello Ltd company website.';
 	const url = 'https://opello.co.uk/';
 
 	const jsonLd = JSON.stringify({
@@ -15,23 +13,20 @@
 		name: 'Opello',
 		url,
 		logo: 'https://opello.co.uk/assets/opello-wordmark.svg',
-		slogan: 'Your own money, unlocked.',
-		description:
-			'Opello is coming soon.'
 	});
 </script>
 
 <svelte:head>
 	<title>{title}</title>
 	<meta name="description" content={description} />
-	<!-- pre-launch: keep out of search and AI indexes until we flip this -->
+	<!-- Keep out of search and AI indexes while the site is under review. -->
 	<meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
 	<meta name="googlebot" content="noindex, nofollow" />
 	<link rel="canonical" href={url} />
 	<meta property="og:type" content="website" />
 	<meta property="og:site_name" content="Opello" />
 	<meta property="og:title" content={title} />
-	<meta property="og:description" content="Opello is coming soon." />
+	<meta property="og:description" content={description} />
 	<meta property="og:url" content={url} />
 	<meta property="og:image" content="https://opello.co.uk/assets/og.png" />
 	<meta property="og:image:width" content="1200" />
@@ -47,22 +42,17 @@
 
 	<header>
 		<a class="brand" href={resolve('/')} aria-label="Opello, home"><Wordmark /></a>
-		<p class="status">Coming soon</p>
+		<p class="status">Opello Ltd</p>
 	</header>
 
 	<div class="hero">
-		<h1>More freedom.<br />Fewer barriers.</h1>
-		<p class="lede">
-			Opello is coming soon. Sign up to hear when we launch.
-		</p>
-		<SignupForm />
+		<h1>Opello Ltd</h1>
 	</div>
 
 	<footer>
 		<span>opello.co.uk</span>
 		<span class="foot-right">
 			<span>Opello Ltd</span>
-			<a href={resolve('/help')}>Help</a>
 			<a href={resolve('/privacy')}>Privacy</a>
 		</span>
 	</footer>
@@ -174,14 +164,6 @@
 		font-weight: 400;
 		line-height: 0.94;
 		letter-spacing: -0.022em;
-	}
-	.lede {
-		margin: clamp(22px, 3vh, 32px) 0 0;
-		max-width: 36ch;
-		font-size: clamp(0.98rem, 1.15vw, 1.08rem);
-		line-height: 1.55;
-		color: var(--muted);
-		text-wrap: pretty;
 	}
 
 	footer {

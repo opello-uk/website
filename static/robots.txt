@@ -1,4 +1,4 @@
-# Pre-launch: nothing here is public yet.
+# Automated-agent access policy.
 User-agent: *
 Disallow: /
 

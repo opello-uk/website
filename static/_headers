@@ -1,5 +1,0 @@
-/documents/*.pdf
-  Cache-Control: public, max-age=60
-
-/tester/*
-  Cache-Control: no-store

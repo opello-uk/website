@@ -1,15 +1,15 @@
 <script lang="ts">
 	import Wordmark from '#lib/components/Wordmark.svelte';
 	import { resolve } from '$app/paths';
-	import { NOTICE_UPDATED } from '#lib/consent';
 
+	const NOTICE_UPDATED = '22 December 2026';
 	// Fill in once the ICO registration is issued; the line stays hidden until then.
 	const ICO_REGISTRATION = '';
 </script>
 
 <svelte:head>
 	<title>Privacy notice — Opello</title>
-	<meta name="description" content="How Opello handles the email address you give us to hear about our launch." />
+	<meta name="description" content="How Opello Ltd handles personal data processed through this website." />
 	<meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
 	<link rel="canonical" href="https://opello.co.uk/privacy" />
 </svelte:head>
@@ -22,11 +22,11 @@
 
 	<main>
 		<h1>Privacy notice</h1>
-		<p class="meta">Launch updates sign-up · Last updated {NOTICE_UPDATED}</p>
+		<p class="meta">Website privacy notice · Last updated {NOTICE_UPDATED}</p>
 
 		<p class="intro">
-			This notice covers one thing: the email address you give us on opello.co.uk to hear when
-			Opello launches. A full privacy notice for the Opello app will be published before launch.
+			This notice explains how Opello Ltd handles personal data processed through this website,
+			including contact requests and website communication preferences previously collected here.
 		</p>
 
 		<section>
@@ -44,10 +44,10 @@
 		<section>
 			<h2>What we collect</h2>
 			<ul>
-				<li>your email address</li>
-				<li>the date and time you signed up</li>
-				<li>your IP address and browser type, to help us spot abuse and duplicate sign-ups</li>
-				<li>the version of the sign-up wording you saw, so we have a record of what you agreed to</li>
+				<li>your email address and contact details where you provide them</li>
+				<li>the date and time you contacted us or submitted a website preference</li>
+				<li>your IP address and browser type, to help us spot abuse and duplicate submissions</li>
+				<li>the version of the website wording you saw, so we have a record of what you agreed to</li>
 			</ul>
 			<p>We don't set cookies or use tracking on this website.</p>
 		</section>
@@ -55,17 +55,17 @@
 		<section>
 			<h2>Why we use it</h2>
 			<p>
-				To email you about Opello's launch and related updates. Our legal basis is your consent,
-				which you give by signing up. We won't use your email for anything else, and we won't sell
-				it.
+				To respond to website enquiries, manage website communication preferences previously
+				collected here, keep the website secure and meet our legal obligations. We won't use your
+				email for anything else, and we won't sell it.
 			</p>
 		</section>
 
 		<section>
 			<h2>Who can see it</h2>
 			<p>
-				Only Opello and the trusted service providers who host our website and manage our sign-up
-				list on our behalf. They act only on our instructions, are bound to keep your data secure and
+				Only Opello and the trusted service providers who host our website and manage website
+				communication records on our behalf. They act only on our instructions, are bound to keep your data secure and
 				confidential, and can't use it for their own purposes. We don't sell your data or share it for
 				anyone else's marketing.
 			</p>
@@ -82,8 +82,8 @@
 		<section>
 			<h2>How long we keep it</h2>
 			<p>
-				Until you ask us to remove it or unsubscribe. If you don't, we delete the list 24 months
-				after Opello launches.
+				Until it is no longer needed for the purposes described, or until you ask us to remove it
+				where deletion is required.
 			</p>
 		</section>
 
