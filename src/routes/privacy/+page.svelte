@@ -4,7 +4,7 @@
 
 	const NOTICE_UPDATED = '22 December 2026';
 	// Fill in once the ICO registration is issued; the line stays hidden until then.
-	const ICO_REGISTRATION = '';
+	const ICO_REGISTRATION = 'ZC297824';
 </script>
 
 <svelte:head>
