@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Wordmark from '#lib/components/Wordmark.svelte';
 	import Ring from '#lib/components/Ring.svelte';
+	import SignupForm from '#lib/components/SignupForm.svelte';
 	import { resolve } from '$app/paths';
 
 	const title = 'Opello';
@@ -47,6 +48,7 @@
 
 	<div class="hero">
 		<h1>Opello Ltd</h1>
+		<SignupForm />
 	</div>
 
 	<footer>

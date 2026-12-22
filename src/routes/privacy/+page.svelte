@@ -26,7 +26,7 @@
 
 		<p class="intro">
 			This notice explains how Opello Ltd handles personal data processed through this website,
-			including contact requests and website communication preferences previously collected here.
+			including website update sign-ups, contact requests and website communication preferences.
 		</p>
 
 		<section>
@@ -45,7 +45,7 @@
 			<h2>What we collect</h2>
 			<ul>
 				<li>your email address and contact details where you provide them</li>
-				<li>the date and time you contacted us or submitted a website preference</li>
+				<li>the date and time you signed up for updates, contacted us or submitted a website preference</li>
 				<li>your IP address and browser type, to help us spot abuse and duplicate submissions</li>
 				<li>the version of the website wording you saw, so we have a record of what you agreed to</li>
 			</ul>
@@ -55,9 +55,9 @@
 		<section>
 			<h2>Why we use it</h2>
 			<p>
-				To respond to website enquiries, manage website communication preferences previously
-				collected here, keep the website secure and meet our legal obligations. We won't use your
-				email for anything else, and we won't sell it.
+				To email you Opello updates where you have asked for them, respond to website enquiries,
+				manage website communication preferences, keep the website secure and meet our legal
+				obligations. We won't use your email for anything else, and we won't sell it.
 			</p>
 		</section>
 
