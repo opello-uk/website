@@ -1,6 +1,17 @@
 <!doctype html>
 <html lang="en-GB">
 	<head>
+		<script
+			async
+			src="https://www.googletagmanager.com/gtm.js?id=GTM-NWRSTP8F"
+		></script>
+		<script>
+			window.dataLayer = window.dataLayer || [];
+			function gtag() {
+				dataLayer.push(arguments);
+			}
+			gtag('js', new Date());
+		</script>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="theme-color" content="#001431" />
@@ -10,6 +21,14 @@
 		%sveltekit.head%
 	</head>
 	<body>
+		<noscript>
+			<iframe
+				src="https://www.googletagmanager.com/ns.html?id=GTM-NWRSTP8F"
+				height="0"
+				width="0"
+				style="display: none; visibility: hidden"
+			></iframe>
+		</noscript>
 		<div style="display: contents">%sveltekit.body%</div>
 	</body>
 </html>
